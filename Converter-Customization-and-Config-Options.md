@@ -1,5 +1,3 @@
-# Converter Customization and Config Options
-
 The osu! to Audica converter is a flexible system with a lot of different parameters and customization options. This page gives and overview of the different options available in the config.json file. Many of these values are parameters relating to the map conversion, some being quite technical and difficult to tweak. The default parameter values have been configured to give a good conversion result across a wide range of map types, difficulties and player skill levels, but these can be tweaked to better suit your personal preferences and skill level.
 
 
