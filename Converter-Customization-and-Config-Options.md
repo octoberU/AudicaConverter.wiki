@@ -125,6 +125,6 @@ Strain that encourages starting streams on a specific hand.
 
 **streamDistanceThres:** The maximum distance between targets in order to be counted as a stream.
 
-**streamHandPreference:** "right" or "left". Indicated which hand streams are preferred to start on.
+**streamHandPreference:** "right" or "left". Indicates which hand streams are preferred to start on.
 
 **streamStartStrainWeight:** The weight of stream start strain relative to other strain types.
