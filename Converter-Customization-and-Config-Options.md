@@ -19,11 +19,15 @@ These options allow for adjusting the spatial scale of the map. Separate options
 
 **[difficulty]ScaleY:** Scaling factor for the vertical scaling of the level. At a value of 1, the map spans 6 pitches / grid spaces in height.
 
-### Stream Detection
+### Stream Detection and Transformation
 
 **streamTimeThres:** Time in milliseconds between targets to be counted as a stream.
 
-**streamDistanceThres:** The maximum distance between targets in order to be counted as a stream.
+**streamDistanceThres:** The maximum distance between targets in order to be counted as a stream in osu!pixels (osu! playspace is 512x384 osu!pixels).
+
+**streamMinNoteCount:** The minimum number of notes required to be counted as a stream.
+
+**streamMinAverageDistance:** The average distance between elements in a stream in osu!pixels (osu! playspace is 512x384 osu!pixels). Streams are scaled up as much as possible without going out of bounds to meet this requirement if distance is too small.
 
 ### Slider Conversion
 
@@ -53,9 +57,7 @@ These options allow for adjusting the spatial scale of the map. Separate options
 
 **minChainLinks:** The minimum number of chain links (in addition to chain head) required in a chain. Shorter chains will be reduced to a single standard target.
 
-**resizeSmallChains:** Whether small chains should be resized.
-
-**minChainSize:** The minimum required chain size small chains are resized to meet if resizeSmallChains is true. Size is measured as maximum distance between chain link and chain head.
+**minChainSize:** The minimum required size chains have to meet. Smaller chains are resized to meet this requirement. Size is measured as maximum distance between chain link and chain head.
 
 ### Stack Distribution
 
@@ -127,3 +129,8 @@ Strain that encourages starting streams on a specific hand.
 **streamHandPreference:** "right" or "left". Indicates which hand streams are preferred to start on.
 
 **streamStartStrainWeight:** The weight of stream start strain relative to other strain types.
+
+### Stream Alternation Strain
+Strain that encourages alternations in streams especially.
+
+**streamAlternationStrainWeight:** The weight of stream alternation strain relative to other strain types.
