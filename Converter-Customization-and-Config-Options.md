@@ -19,6 +19,11 @@ These options allow for adjusting the spatial scale of the map. Separate options
 
 **[difficulty]ScaleY:** Scaling factor for the vertical scaling of the level. At a value of 1, the map spans 6 pitches / grid spaces in height.
 
+### Stream Detection
+
+**streamTimeThres:** Time in milliseconds between targets to be counted as a stream.
+
+**streamDistanceThres:** The maximum distance between targets in order to be counted as a stream.
 
 ### Slider Conversion
 
@@ -57,6 +62,8 @@ These options allow for adjusting the spatial scale of the map. Separate options
 Options relating to stack distribution. Stack distribution distributes perfectly stacked notes in osu! in order to be more readable. Stacks are distributed away from the previous target immediately before the stack start.
 
 **distributeStacks:** Whether perfectly stacked notes should be distributed.
+
+**stackInclusionRange:** The maximum distance from the previous stack target for a new target to be counted as a part of that stack.
 
 **stackItemDistance:** The distance (pre-scaling) between each item in the stack. Sets the distribution speed of the stack based on the time between first and second stack element, and uses this speed for time proportional item distribution.
 
@@ -116,10 +123,6 @@ Heavy strain for shooting shortly after the end of a sustain/chain on the same h
 
 ### Stream Start Strain
 Strain that encourages starting streams on a specific hand.
-
-**streamTimeThres:** Time in milliseconds between targets to be counted as a stream.
-
-**streamDistanceThres:** The maximum distance between targets in order to be counted as a stream.
 
 **streamHandPreference:** "right" or "left". Indicates which hand streams are preferred to start on.
 
