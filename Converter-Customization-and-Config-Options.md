@@ -46,6 +46,11 @@ These options allow for adjusting the spatial scale of the map. Separate options
 
 **ignoreSustainsForChainConvert:** Whether chains ending in an Audica sustain should ignore the final sustain when converting to chains.
 
+**minChainLinks:** The minimum number of chain links (in addition to chain head) required in a chain. Shorter chains will be reduced to a single standard target.
+
+**resizeSmallChains:** Whether small chains should be resized.
+
+**minChainSize:** The minimum required chain size small chains are resized to meet if resizeSmallChains is true. Size is measured as maximum distance between chain link and chain head.
 
 ### Stack Distribution
 
@@ -58,15 +63,6 @@ Options relating to stack distribution. Stack distribution distributes perfectly
 **stackMaxDistance** The max distance (pre-scaling) a stack can be distributed. A stack surpassing this distance will be rescaled to meet this requirement.
 
 **stackResetTime** The amount of time in MIDI ticks (480 = 1 beat) that a stack after the previous note in the stack that the stack will stay active.
-
-
-### Chain Resizing
-
-Very small chains are resized to meet a minimum size requirement, in order to be readable.
-
-**resizeSmallChains:** Whether small chains should be resized.
-
-**minChainSize:** The minimum required chain size small chains are resized to meet. Size is measured as maximum distance between chain link and chain head.
 
 # Target Hand Assignment Algorithm Parameters
 
