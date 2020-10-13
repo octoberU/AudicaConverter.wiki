@@ -32,6 +32,8 @@ Adaptive scaling moves individual notes to prevent extreme peaks in spacing, whi
 
 ### Stream Detection and Transformation
 
+Settings for detecting streams. Streams are moved together as one unit during adaptive scaling, preventing deformation of the stream. Streams are also exempt from stack detection, and get their own rescaling to meet a minimum average spacing for readability instead. Streams also have additional bias towards starting on a specific hand (right by default) and maintaining hand alternation in the hand selection algorithm. See [Stream Start Strain](#Stream-Start-Strain) and [Stream Alternation Strain](#Stream-Alternation-Strain) sections.
+
 **streamTimeThres:** Time in milliseconds between targets to be counted as a stream.
 
 **streamDistanceThres:** The maximum distance between targets in order to be counted as a stream in osu!pixels (osu! playspace is 512x384 osu!pixels).
