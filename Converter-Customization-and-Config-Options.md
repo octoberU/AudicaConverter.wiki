@@ -3,88 +3,88 @@ The osu! to Audica converter is a flexible system with a lot of different parame
 Options that are user friendly and particularly relevant to tweak are [scaling options](#Map-Scaling) and "chainTimeThres" in [chain conversion options](#Chain-Conversion).
 
 ### General
-**customMapperName:** Name that is automatically filled into the mapper/author metadata field. You can fill in your own mapper name for convenience if you plan on using the converter to generate levels / timings as a base for further mapping yourself. If left blank, the mapper name of the original osu! map is automatically used.
+* **customMapperName:** Name that is automatically filled into the mapper/author metadata field. You can fill in your own mapper name for convenience if you plan on using the converter to generate levels / timings as a base for further mapping yourself. If left blank, the mapper name of the original osu! map is automatically used.
 
-**introPadding:** Minimum amount of time in milliseconds before the first note of the level. The map and music are automatically padded to meet this requirement. Notes too early at the start of the level generate a pre-glow and can be unhittable in Audica.
+* **introPadding:** Minimum amount of time in milliseconds before the first note of the level. The map and music are automatically padded to meet this requirement. Notes too early at the start of the level generate a pre-glow and can be unhittable in Audica.
 
-**snapNotes:** Whether to snap the notes in the map other than chains to the original pitches/grid Audica uses.
+* **snapNotes:** Whether to snap the notes in the map other than chains to the original pitches/grid Audica uses.
 
-**useChainSounds:** Whether to overwrite the converted map hitsounds with default chain sounds for chains.
+* **useChainSounds:** Whether to overwrite the converted map hitsounds with default chain sounds for chains.
 
 
 ### Map Scaling
 These options allow for adjusting the spatial scale of the map. Separate options are provided for each difficulty slot, to allow for lower difficulties to have more appropriate spacing. These scaling factors can also be set to greater than 1, if you're of the slightly insane type.
 
-**[difficulty]ScaleX:** Scaling factor for the horizontal scaling of the level. At a value of 1, the map spans 8 pitches / grid spaces in width.
+* **[difficulty]ScaleX:** Scaling factor for the horizontal scaling of the level. At a value of 1, the map spans 8 pitches / grid spaces in width.
 
-**[difficulty]ScaleY:** Scaling factor for the vertical scaling of the level. At a value of 1, the map spans 6 pitches / grid spaces in height.
+* **[difficulty]ScaleY:** Scaling factor for the vertical scaling of the level. At a value of 1, the map spans 6 pitches / grid spaces in height.
 
 ### Adaptive Scaling
 Adaptive scaling moves individual notes to prevent extreme peaks in spacing, which translates poorly to Audica's FOV-limited gameplay. The distance between notes is rescaled based on a linear relationship until a threshold, after which spacing scales logarithmically. [This graph](https://www.desmos.com/calculator/aawvqibiyo) illustrates the relationship between original spacing on the x-axis (in osu!pixels) and resulting spacing after applying adaptive scaling (in osu!pixels). You can move the sliders on the left-hand side to plot the function for different parameter values.
 
-**adaptiveScaling:** Whether to use adaptive scaling or not.
+* **adaptiveScaling:** Whether to use adaptive scaling or not.
 
-**fovRecenterTime:** The amount of time without notes after which the player is assumed to have reset to looking forwards.
+* **fovRecenterTime:** The amount of time without notes after which the player is assumed to have reset to looking forwards.
 
-**scaleDistanceThres:** The distance after which logarithmic distance scaling is applied in osu!pixels (osu! playspace is 512x384 osu!pixels). _a_ in [this graph](https://www.desmos.com/calculator/aawvqibiyo).
+* **scaleDistanceThres:** The distance after which logarithmic distance scaling is applied in osu!pixels (osu! playspace is 512x384 osu!pixels). _a_ in [this graph](https://www.desmos.com/calculator/aawvqibiyo).
 
-**scaleLogBase:** The base for the logarithmic distance scaling. _b_ in [this graph](https://www.desmos.com/calculator/aawvqibiyo).
+* **scaleLogBase:** The base for the logarithmic distance scaling. _b_ in [this graph](https://www.desmos.com/calculator/aawvqibiyo).
 
 ### Stream Detection and Transformation
 
 Settings for detecting streams. Streams are moved together as one unit during adaptive scaling, preventing deformation of the stream. Streams are also exempt from stack detection, and get their own rescaling to meet a minimum average spacing for readability instead. Streams also have additional bias towards starting on a specific hand (right by default) and maintaining hand alternation in the hand selection algorithm. See [Stream Start Strain](#Stream-Start-Strain) and [Stream Alternation Strain](#Stream-Alternation-Strain) sections.
 
-**streamTimeThres:** Time in milliseconds between targets to be counted as a stream.
+* **streamTimeThres:** Time in milliseconds between targets to be counted as a stream.
 
-**streamDistanceThres:** The maximum distance between targets in order to be counted as a stream in osu!pixels (osu! playspace is 512x384 osu!pixels).
+* **streamDistanceThres:** The maximum distance between targets in order to be counted as a stream in osu!pixels (osu! playspace is 512x384 osu!pixels).
 
-**streamMinNoteCount:** The minimum number of notes required to be counted as a stream.
+* **streamMinNoteCount:** The minimum number of notes required to be counted as a stream.
 
-**streamMinAverageDistance:** The average distance between elements in a stream in osu!pixels (osu! playspace is 512x384 osu!pixels). Streams are scaled up as much as possible without going out of bounds to meet this requirement if distance is too small.
+* **streamMinAverageDistance:** The average distance between elements in a stream in osu!pixels (osu! playspace is 512x384 osu!pixels). Streams are scaled up as much as possible without going out of bounds to meet this requirement if distance is too small.
 
 ### Slider Conversion
 
-**convertSliderEnds:** (experimental) If this is set to true, on-beat slider ends immediately followed by another note (within 1/3 of a beat) are converted to their own targets. This conversion captures sliders going into stacks/streams with more natural timing, but can lead to weird chain shapes and spacing due to osu! mappings tendency to rely on the leniency of slider ends.
+* **convertSliderEnds:** (experimental) If this is set to true, on-beat slider ends immediately followed by another note (within 1/3 of a beat) are converted to their own targets. This conversion captures sliders going into stacks/streams with more natural timing, but can lead to weird chain shapes and spacing due to osu! mappings tendency to rely on the leniency of slider ends.
 
 
 ### Sustain Conversion
 
-**convertSustains:** Whether to convert long osu! sliders to sustain targets.
+* **convertSustains:** Whether to convert long osu! sliders to sustain targets.
 
-**minSustainLength:** Minimum duration in MIDI ticks (480 = 1 beat) a slider needs to be to be converted into a sustain.
+* **minSustainLength:** Minimum duration in MIDI ticks (480 = 1 beat) a slider needs to be to be converted into a sustain.
 
-**sustainExtension:** Amount of time in MIDI ticks (480 = 1 beat) a sustain can be extended by to end on-beat if there is a target on that beat.
+* **sustainExtension:** Amount of time in MIDI ticks (480 = 1 beat) a sustain can be extended by to end on-beat if there is a target on that beat.
 
 
 ### Chain Conversion
 
-**convertChains:** Whether to convert targets in quick succession into chains.
+* **convertChains:** Whether to convert targets in quick succession into chains.
 
-**chainTimeThres:** Time in milliseconds between targets in order to be converted into chains.
+* **chainTimeThres:** Time in milliseconds between targets in order to be converted into chains.
 
-**chainSwitchFrequency:** The frequency in MIDI ticks (480 = 1 beat) with which a generated chain should swap hands.
+* **chainSwitchFrequency:** The frequency in MIDI ticks (480 = 1 beat) with which a generated chain should swap hands.
 
-**ignoreSlidersForChainConvert:** Whether chains ending in an (originally) osu! slider should ignore the final slider when converting to chains.
+* **ignoreSlidersForChainConvert:** Whether chains ending in an (originally) osu! slider should ignore the final slider when converting to chains.
 
-**ignoreSustainsForChainConvert:** Whether chains ending in an Audica sustain should ignore the final sustain when converting to chains.
+* **ignoreSustainsForChainConvert:** Whether chains ending in an Audica sustain should ignore the final sustain when converting to chains.
 
-**minChainLinks:** The minimum number of chain links (in addition to chain head) required in a chain. Shorter chains will be reduced to a single standard target.
+* **minChainLinks:** The minimum number of chain links (in addition to chain head) required in a chain. Shorter chains will be reduced to a single standard target.
 
-**minChainSize:** The minimum required size chains have to meet. Smaller chains are resized to meet this requirement. Size is measured as maximum distance between chain link and chain head.
+* **minChainSize:** The minimum required size chains have to meet. Smaller chains are resized to meet this requirement. Size is measured as maximum distance between chain link and chain head.
 
 ### Stack Distribution
 
 Options relating to stack distribution. Stack distribution distributes perfectly stacked notes in osu! in order to be more readable. Stacks are distributed away from the previous target immediately before the stack start.
 
-**distributeStacks:** Whether perfectly stacked notes should be distributed.
+* **distributeStacks:** Whether perfectly stacked notes should be distributed.
 
-**stackInclusionRange:** The maximum distance from the previous stack target for a new target to be counted as a part of that stack.
+* **stackInclusionRange:** The maximum distance from the previous stack target for a new target to be counted as a part of that stack.
 
-**stackItemDistance:** The distance (pre-scaling) between each item in the stack. Sets the distribution speed of the stack based on the time between first and second stack element, and uses this speed for time proportional item distribution.
+* **stackItemDistance:** The distance (pre-scaling) between each item in the stack. Sets the distribution speed of the stack based on the time between first and second stack element, and uses this speed for time proportional item distribution.
 
-**stackMaxDistance** The max distance (pre-scaling) a stack can be distributed. A stack surpassing this distance will be rescaled to meet this requirement.
+* **stackMaxDistance** The max distance (pre-scaling) a stack can be distributed. A stack surpassing this distance will be rescaled to meet this requirement.
 
-**stackResetTime** The amount of time in MIDI ticks (480 = 1 beat) that a stack after the previous note in the stack that the stack will stay active.
+* **stackResetTime** The amount of time in MIDI ticks (480 = 1 beat) that a stack after the previous note in the stack that the stack will stay active.
 
 # Target Hand Assignment Algorithm Parameters
 
@@ -92,58 +92,58 @@ These parameters relate to the hand assignment algorithm. Many of these are quit
 
 ### Historical Strain
 
-**strainDecayBase:** The base for exponential decay of accumulated strain on each hand. E.g. a value of 0.5 means accumulated strain on each hand is halved every second.
+* **strainDecayBase:** The base for exponential decay of accumulated strain on each hand. E.g. a value of 0.5 means accumulated strain on each hand is halved every second.
 
-**historicalStrainWeight:**  Weights the impact of accumulated historical strain compared to the immediate strain of the new target when choosing hand.
+* **historicalStrainWeight:**  Weights the impact of accumulated historical strain compared to the immediate strain of the new target when choosing hand.
 
 ### Time Strain
 Strain relating to amount of time since last target of the same hand.
 
-**timeStrainTransformExponent:** Exponent of the power transformation for time strain. Adjusting this requires retuning of timeStrainWeight.
+* **timeStrainTransformExponent:** Exponent of the power transformation for time strain. Adjusting this requires retuning of timeStrainWeight.
 
-**timeStrainWeight:** The weight of time strain relative to other strain types.
+* **timeStrainWeight:** The weight of time strain relative to other strain types.
 
 ### Movement Strain
 Strain based on required movement speed to move from previous target of the same hand.
 
-**movementSpeedStrainWeight:** The weight of movement speed strain relative to other strain types.
+* **movementSpeedStrainWeight:** The weight of movement speed strain relative to other strain types.
 
 ### Direction Strain
 Strain for moving a hand in the opposite horizontal direction of its side (aka inwards).
 
-**directionStrainWeight:** The weight of direction strain relative to other strain types.
+* **directionStrainWeight:** The weight of direction strain relative to other strain types.
 
 ### Look-Ahead Direction Strain
 Strain for assigning targets to a hand when the next target is further in the direction of that hand.
 
-**lookAheadTimeLowerLimit:** Lower limit for the time in milliseconds to next target the strain is divided by, to prevent overinflation when moving from a chain/sustain to target with little/no time between sustain/chain end and next target.
+* **lookAheadTimeLowerLimit:** Lower limit for the time in milliseconds to next target the strain is divided by, to prevent overinflation when moving from a chain/sustain to target with little/no time between sustain/chain end and next target.
 
-**lookAheadFixedStrain:** The size of the distance-independent fixed strain caused by next target being on the selected hands side.
+* **lookAheadFixedStrain:** The size of the distance-independent fixed strain caused by next target being on the selected hands side.
 
-**lookAheadDirectionStrainWeight:** The weight of look-ahead direction strain relative to other strain types.
+* **lookAheadDirectionStrainWeight:** The weight of look-ahead direction strain relative to other strain types.
 
 ### Crossover Strain
 Strain that detects and discourages prolonged crossovers.
 
-**crossoverStrainWeight:** The weight of crossover strain relative to other strain types.
+* **crossoverStrainWeight:** The weight of crossover strain relative to other strain types.
 
 ### Hold Rest Strain
 Heavy strain for shooting shortly after the end of a sustain/chain on the same hand.
 
-**holdRestTime:** Duration of the hold rest window (in milliseconds) following a chain/sustain end.
+* **holdRestTime:** Duration of the hold rest window (in milliseconds) following a chain/sustain end.
 
-**holdRestTransformExponent:** Exponent of the power transformation for the hold rest strain. Should be tuned in conjunction with holdRestStrainWeight.
+* **holdRestTransformExponent:** Exponent of the power transformation for the hold rest strain. Should be tuned in conjunction with holdRestStrainWeight.
 
-**holdRestStrainWeight:** The weight of hold rest strain relative to other strain types
+* **holdRestStrainWeight:** The weight of hold rest strain relative to other strain types
 
 ### Stream Start Strain
 Strain that encourages starting streams on a specific hand.
 
-**streamHandPreference:** "right" or "left". Indicates which hand streams are preferred to start on.
+* **streamHandPreference:** "right" or "left". Indicates which hand streams are preferred to start on.
 
-**streamStartStrainWeight:** The weight of stream start strain relative to other strain types.
+* **streamStartStrainWeight:** The weight of stream start strain relative to other strain types.
 
 ### Stream Alternation Strain
 Strain that encourages alternations in streams especially.
 
-**streamAlternationStrainWeight:** The weight of stream alternation strain relative to other strain types.
+* **streamAlternationStrainWeight:** The weight of stream alternation strain relative to other strain types.
