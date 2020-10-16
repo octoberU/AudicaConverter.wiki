@@ -90,6 +90,15 @@ Options relating to stack distribution. Stack distribution distributes perfectly
 
 These parameters relate to the hand assignment algorithm. Many of these are quite technical, and can have complicated and potentially catastrophic impact on hand assignment quality. Be careful and test thoroughly when adjusting these parameters.
 
+### Search Parameters
+These parameters relate to the search strategy employed by the hand assignment algorithm to minimize strain over a window of targets into the future. The search strategy uses a combination of a shallow exhaustive search followed by a deeper greedy simulation.
+
+* **exhaustiveSearchDepth:** When assigning a hand to a target, all possible hand assignment combination for this number of targets into the future are evaluated to find the best assignment. Higher value gives deeper, perfect foresight, at the cost of higher conversion time (exponential complexity).
+
+* **simulationSearchDepth:** For each combination of hand assignments from exhaustive search, a greedy simulation strategy is carried out to (imperfectly) estimate strain into the future. Higher values gives deeper, imperfect foresight, at the cost of higher conversion time (linear complexity).
+
+* **searchStrainExponent:** The exponent of the power transform of the resulting strains that are being added up and minimized over the searched/simulated target window. This parameter balances the priority of minimizing peak strain over the search/simulation window. Higher values of this parameter increases the focus on minimizing peaks, where as lower values prioritizes all targets more evenly.
+
 ### Historical Strain
 
 * **strainDecayBase:** The base for exponential decay of accumulated strain on each hand. E.g. a value of 0.5 means accumulated strain on each hand is halved every second.
