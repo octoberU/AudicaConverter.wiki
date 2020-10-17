@@ -5,7 +5,7 @@ Options that are user friendly and particularly relevant to tweak are [scaling o
 ### Converter Operation Options
 These options relate to the operation of the converter itself and its file management.
 
-* **customExportDirectory:** Path to the directory/folders where the resulting converted .audica files will be placed. If left empty, a "audicaFiles" folder in the same folder as the converter will be created and used.
+* **customExportDirectory:** Path to the directory/folders where the resulting converted .audica files will be placed. This can for example be pointed to the Audica songs folder to make the conversion process more convenient. If left empty, an "audicaFiles" folder in the same folder as the converter will be created and used.
 
 * **autoMode:** Whether to use auto mode for map conversion. Auto mode allows bulk map conversion without requiring manual input. Please see [this wiki page](https://github.com/octoberU/AudicaConverter/wiki/Auto-Conversion-Mode-Configuration-and-Operation) and make sure you understand how the auto conversion mode works before enabling.
 
