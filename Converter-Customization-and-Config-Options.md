@@ -9,7 +9,7 @@ Options that are user friendly and particularly relevant to tweak are [scaling o
 
 * **snapNotes:** Whether to snap the notes in the map other than chains to the original pitches/grid Audica uses.
 
-* **useChainSounds:** Whether to overwrite the converted map hitsounds with default chain sounds for chains.
+* **useStandardSounds:** Whether to overwrite the converted map hitsounds with default sounds for chains and melees.
 
 
 ### Map Scaling
