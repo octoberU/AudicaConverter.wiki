@@ -30,11 +30,11 @@ These options relate to the functioning of auto conversion mode. A separate set 
 
 
 ### Map Scaling
-These options allow for adjusting the spatial scale of the map. Separate options are provided for each difficulty slot, to allow for lower difficulties to have more appropriate spacing. These scaling factors can also be set to greater than 1, if you're of the slightly insane type.
+These options allow for adjusting the spatial scale of the map. Separate options are provided for each difficulty slot, grouped within the [difficulty]ScalingOptions object. This allows for lower difficulties to have more appropriate spacing. These scaling factors can also be set to greater than 1, if you're of the slightly insane type.
 
-* **[difficulty]ScaleX:** Scaling factor for the horizontal scaling of the level. At a value of 1, the map spans 8 pitches / grid spaces in width.
+* **xScale:** Scaling factor for the horizontal scaling of the level. At a value of 1, the map spans 8 pitches / grid spaces in width.
 
-* **[difficulty]ScaleY:** Scaling factor for the vertical scaling of the level. At a value of 1, the map spans 6 pitches / grid spaces in height.
+* **yScale:** Scaling factor for the vertical scaling of the level. At a value of 1, the map spans 6 pitches / grid spaces in height.
 
 ### Adaptive Scaling
 Adaptive scaling moves individual notes to prevent extreme peaks in spacing, which translates poorly to Audica's FOV-limited gameplay. The distance between notes is rescaled based on a linear relationship until a threshold, after which spacing scales logarithmically. [This graph](https://www.desmos.com/calculator/aawvqibiyo) illustrates the relationship between original spacing on the x-axis (in osu!pixels) and resulting spacing after applying adaptive scaling (in osu!pixels). You can move the sliders on the left-hand side to plot the function for different parameter values.
