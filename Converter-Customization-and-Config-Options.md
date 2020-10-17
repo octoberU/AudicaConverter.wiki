@@ -1,6 +1,6 @@
 The osu! to Audica converter is a flexible system with a lot of different parameters and customization options. This page gives and overview of the different options available in the config.json file. Many of these values are parameters relating to the map conversion, some being quite technical and difficult to tweak. The default parameter values have been configured to give a good conversion result across a wide range of map types, difficulties and player skill levels, but these can be tweaked to better suit your personal preferences and skill level.
 
-Options that are user friendly and particularly relevant to tweak are [scaling options](#Map-Scaling) and "chainTimeThres" in [chain conversion options](#Chain-Conversion).
+Options that are user friendly and particularly relevant to tweak are [scaling options](#Map-Scaling) and "chainTimeThres" in [chain conversion options](#Chain-Conversion), enabling and disabling of sustains in the [sustain conversion options](#Sustain-Conversion) and melees in the [melee conversion options](#Melee-Conversion).
 
 ### Converter Operation Options
 These options relate to the operation of the converter itself and its file management.
