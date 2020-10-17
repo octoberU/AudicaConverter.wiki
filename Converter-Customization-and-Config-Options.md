@@ -72,6 +72,24 @@ Settings for detecting streams. Streams are moved together as one unit during ad
 
 * **minChainSize:** The minimum required size chains have to meet. Smaller chains are resized to meet this requirement. Size is measured as maximum distance between chain link and chain head.
 
+### Melee Conversion
+
+Targets are converted into melees if they meet a bunch of different conditions related to timing, and surrounding target handing and positioning. These parameters controls several of these restrictions. A unique set of parameters are given per difficulty, contained in the [difficulty]MeleeOptions object.
+
+* **convertMelees:** Whether melees should be converted to for this difficulty.
+
+* **normalFrequency:** The frequency of melee conversion attempts in attempts per measure outside of osu! [kiai time](https://osu.ppy.sh/help/wiki/Kiai_time). Can be fractional, e.g. 0.5 for melee conversion every other bar.
+
+* **kiaiFrequency:** The frequency of melee conversion attempts in attempts per measure during osu! [kiai time](https://osu.ppy.sh/help/wiki/Kiai_time). Can be fractional, e.g. 0.5 for melee conversion every other bar.
+
+* **preRestTime:** The amount of time in milliseconds before a melee where there should be no other targets for the intended melee hand, and where all targets for the other hand has to be within the target position window.
+
+* **postRestTime:** The amount of time in milliseconds before a melee where there should be no other targets for the intended melee hand, and where all targets for the other hand has to be within the target position window.
+
+* **positionWindowMinDistance:** Defines the position of the side of the target position window closest to the melee. Position is given in Audica grid slots towards the center from the melee position.
+
+* **positionWindowMaxDistance:** Defines the position of the side of the target position window furthest away from the melee. Position is given in Audica grid slots towards the center from the melee position.
+
 ### Stack Distribution
 
 Options relating to stack distribution. Stack distribution distributes perfectly stacked notes in osu! in order to be more readable. Stacks are distributed away from the previous target immediately before the stack start.
