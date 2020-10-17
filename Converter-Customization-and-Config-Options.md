@@ -17,7 +17,7 @@ These options relate to the functioning of auto conversion mode. A separate set 
 
 * **targetDifficultyRating:** The desired Audica difficulty rating for the difficulty slot. The osu! difficulty that best matches this target difficulty rating is automatically chosen for each slot.
 
-* **acceptedDifficultyRatingRange:** The maximum amount of difficulty above or below the target difficulty rating that a map can be and still be included in the slot. If no osu! difficulties fit into the accepted difficulty range, the Audica difficulty slot is left empty.
+* **acceptedDifficultyRatingDifference:** The maximum amount of difficulty above or below the target difficulty rating that a map can be and still be included in the slot. If no osu! difficulties fit into the accepted difficulty range, the Audica difficulty slot is left empty.
 
 ### General
 * **customMapperName:** Name that is automatically filled into the mapper/author metadata field. You can fill in your own mapper name for convenience if you plan on using the converter to generate levels / timings as a base for further mapping yourself. If left blank, the mapper name of the original osu! map is automatically used.
