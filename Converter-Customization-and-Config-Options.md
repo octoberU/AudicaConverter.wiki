@@ -9,8 +9,9 @@ These options relate to the operation of the converter itself and its file manag
 
 * **autoMode:** Whether to use auto mode for map conversion. Auto mode allows bulk map conversion without requiring manual input.
 
-### Auto Mode Options
-Options relating to the functioning of auto conversion mode. A separate set of options are available for each Audica difficulty slot, grouped within the [difficulty]AutoOptions object.
+**Auto Mode Options**
+
+These options relate to the functioning of auto conversion mode. A separate set of options are available for each Audica difficulty slot, grouped within the [difficulty]AutoOptions object.
 
 * **useDifficultySlot:** Whether this difficulty slot should be attempted filled during conversion, or simply left empty.
 
