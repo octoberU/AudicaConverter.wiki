@@ -2,6 +2,22 @@ The osu! to Audica converter is a flexible system with a lot of different parame
 
 Options that are user friendly and particularly relevant to tweak are [scaling options](#Map-Scaling) and "chainTimeThres" in [chain conversion options](#Chain-Conversion).
 
+### Converter Operation Options
+These options relate to the operation of the converter itself and its file management.
+
+* **customExportDirectory:** Path to the directory/folders where the resulting converted .audica files will be placed. If left empty, a "audicaFiles" folder in the same folder as the converter will be created and used.
+
+* **autoMode:** Whether to use auto mode for map conversion. Auto mode allows bulk map conversion without requiring manual input.
+
+### Auto Mode Options
+Options relating to the functioning of auto conversion mode. A separate set of options are available for each Audica difficulty slot, grouped within the [difficulty]AutoOptions object.
+
+* **useDifficultySlot:** Whether this difficulty slot should be attempted filled during conversion, or simply left empty.
+
+* **targetDifficultyRating:** The desired Audica difficulty rating for the difficulty slot. The osu! difficulty that best matches this target difficulty rating is automatically chosen for each slot.
+
+* **acceptedDifficultyRatingRange:** The maximum amount of difficulty above or below the target difficulty rating that a map can be and still be included in the slot. If no osu! difficulties fit into the accepted difficulty range, the Audica difficulty slot is left empty.
+
 ### General
 * **customMapperName:** Name that is automatically filled into the mapper/author metadata field. You can fill in your own mapper name for convenience if you plan on using the converter to generate levels / timings as a base for further mapping yourself. If left blank, the mapper name of the original osu! map is automatically used.
 
