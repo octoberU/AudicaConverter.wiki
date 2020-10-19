@@ -103,6 +103,8 @@ Targets are converted into melees if they meet a bunch of different conditions r
 
 * **postRestTime:** The amount of time in milliseconds before a melee where there should be no other targets for the intended melee hand, and where all targets for the other hand has to be within the target position window.
 
+* **prePositionTime:** The amount of time in milliseconds before a melee where all targets must be within the side of the target position window furthest away from the melee. Prevents out of FOV melees.
+
 * **positionWindowMinDistance:** Defines the position of the side of the target position window closest to the melee. Position is given in Audica grid slots towards the center from the melee position.
 
 * **positionWindowMaxDistance:** Defines the position of the side of the target position window furthest away from the melee. Position is given in Audica grid slots towards the center from the melee position.
@@ -114,6 +116,8 @@ Options relating to stack distribution. Stack distribution distributes perfectly
 * **distributeStacks:** Whether perfectly stacked notes should be distributed.
 
 * **stackInclusionRange:** The maximum distance from the previous stack target for a new target to be counted as a part of that stack.
+
+* **stackHandSeparation:** The distance (pre-scaling) between left and right hand during stack distribution.
 
 * **stackItemDistance:** The distance (pre-scaling) between each item in the stack. Sets the distribution speed of the stack based on the time between first and second stack element, and uses this speed for time proportional item distribution.
 
