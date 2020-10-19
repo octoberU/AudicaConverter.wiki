@@ -91,6 +91,10 @@ Settings for detecting streams. Streams are moved together as one unit during ad
 
 * **minChainSize:** The minimum required size chains have to meet. Smaller chains are resized to meet this requirement. Size is measured as maximum distance between chain link and chain head.
 
+* **reformSharpChains:** Whether chains containing sharp angles should be replaced with a simplified, chain head to last chain link of the original chain.
+
+* **sharpChainAngle:** The threshold for how great the angle change over a single chain link has to be to count as a too sharp angle, resulting in the chain being reformed.
+
 ### Melee Conversion
 
 Targets are converted into melees if they meet a bunch of different conditions related to timing, and surrounding target handing and positioning. These parameters controls several of these restrictions. A unique set of parameters are given per difficulty, contained in the [difficulty]MeleeOptions object.
