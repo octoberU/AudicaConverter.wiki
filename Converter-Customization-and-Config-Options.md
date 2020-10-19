@@ -127,7 +127,7 @@ Options relating to stack distribution. Stack distribution distributes perfectly
 
 # Target Hand Assignment Algorithm Parameters
 
-These parameters relate to the hand assignment algorithm. Many of these are quite technical, and can have complicated and potentially catastrophic impact on hand assignment quality. Be careful and test thoroughly when adjusting these parameters.
+These parameters relate to the hand assignment algorithm. Many of these are quite technical, and can have complicated and potentially catastrophic impact on hand assignment quality. Be careful and test thoroughly when adjusting these parameters. Refer to [this wiki page](https://github.com/octoberU/AudicaConverter/wiki/Hand-Selection-Algorithm:-How-It-Works) for an explanation of how the hand assignment algorithm works.
 
 ### Search Parameters
 These parameters relate to the search strategy employed by the hand assignment algorithm to minimize strain over a window of targets into the future. The search strategy uses a combination of a shallow exhaustive search followed by a deeper greedy simulation.
