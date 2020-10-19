@@ -24,6 +24,8 @@ These options relate to the functioning of auto conversion mode. A separate set 
 
 * **introPadding:** Minimum amount of time in milliseconds before the first note of the level. The map and music are automatically padded to meet this requirement. Notes too early at the start of the level generate a pre-glow and can be unhittable in Audica.
 
+* **skipIntro:** Settings for automatically cutting the intro of songs with long intros without notes. Particularly useful for quest users who can not use the intro skip mod. If the intro is longer than _threshold_ milliseconds, the intro is cut to _fadeTime_ milliseconds before the first target.
+
 * **snapNotes:** Whether to snap the notes in the map other than chains to the original pitches/grid Audica uses.
 
 * **useStandardSounds:** Whether to overwrite the converted map hitsounds with default sounds for chains and melees.
