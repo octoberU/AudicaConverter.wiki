@@ -20,6 +20,8 @@ These options relate to the functioning of auto conversion mode. A separate set 
 * **acceptedDifficultyRatingDifference:** The maximum amount of difficulty above or below the target difficulty rating that a map can be and still be included in the slot. If no osu! difficulties fit into the accepted difficulty range, the Audica difficulty slot is left empty.
 
 ### General
+* **allowOtherGameModes:** Whether other game modes than osu!standard should be allowed for full map conversion. Note that these often makes for very poor or even broken/unplayable maps. Enabling this option is not recommended if you intend to play them unedited.
+
 * **customMapperName:** Name that is automatically filled into the mapper/author metadata field. You can fill in your own mapper name for convenience if you plan on using the converter to generate levels / timings as a base for further mapping yourself. If left blank, the mapper name of the original osu! map is automatically used.
 
 * **introPadding:** Minimum amount of time in milliseconds before the first note of the level. The map and music are automatically padded to meet this requirement. Notes too early at the start of the level generate a pre-glow and can be unhittable in Audica.
