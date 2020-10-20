@@ -93,9 +93,13 @@ Settings for detecting streams. Streams are moved together as one unit during ad
 
 * **minChainSize:** The minimum required size chains have to meet. Smaller chains are resized to meet this requirement. Size is measured as maximum distance between chain link and chain head.
 
-* **reformSharpChains:** Whether chains containing sharp angles should be replaced with a simplified, chain head to last chain link of the original chain.
+* **reformChains:** Whether chains should be reformed if detected as poorly shaped. This replaces the chain with a simple time-proportionately spaced chain from head to last chain link.
 
 * **sharpChainAngle:** The threshold for how great the angle change over a single chain link has to be to count as a too sharp angle, resulting in the chain being reformed.
+
+* **chainMaxSpeedRatio:** The threshold for how great the difference between min and max movement speed within the chain can be. If the ratio is greater than this threshold the chain is reformed. Must be greater or equal to 1.
+
+* **chainEndMinDistanceFromHead:** The minimum required distance between the last chain link and the chain head in osu!pixels (osu! playspace is 512x384 osu!pixels). Chains with less distance than this are reformed.
 
 ### Melee Conversion
 
