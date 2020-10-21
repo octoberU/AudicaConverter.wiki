@@ -115,9 +115,13 @@ Targets are converted into melees if they meet a bunch of different conditions r
 
 * **convertMelees:** Whether melees should be converted to for this difficulty.
 
-* **normalFrequency:** The frequency of melee conversion attempts in attempts per measure outside of osu! [kiai time](https://osu.ppy.sh/help/wiki/Kiai_time). Can be fractional, e.g. 0.5 for melee conversion every other bar.
+* **normalAttemptFrequency:** The frequency of melee conversion attempts in attempts per measure outside of osu! [kiai time](https://osu.ppy.sh/help/wiki/Kiai_time). Can be fractional, e.g. 0.5 for melee conversion every other bar.
 
-* **kiaiFrequency:** The frequency of melee conversion attempts in attempts per measure during osu! [kiai time](https://osu.ppy.sh/help/wiki/Kiai_time). Can be fractional, e.g. 0.5 for melee conversion every other bar.
+* **normalCooldown:** Cooldown/minimum amount of time between melees in bars outside of osu! [kiai time](https://osu.ppy.sh/help/wiki/Kiai_time).
+
+* **kiaiAttemptFrequency:** The frequency of melee conversion attempts in attempts per measure during osu! [kiai time](https://osu.ppy.sh/help/wiki/Kiai_time). Can be fractional, e.g. 0.5 for melee conversion every other bar.
+
+* **kiaiCooldown:** Cooldown/minimum amount of time between melees in bars during osu! [kiai time](https://osu.ppy.sh/help/wiki/Kiai_time).
 
 * **preRestTime:** The amount of time in milliseconds before a melee where there should be no other targets for the intended melee hand, and where all targets for the other hand has to be within the target position window.
 
