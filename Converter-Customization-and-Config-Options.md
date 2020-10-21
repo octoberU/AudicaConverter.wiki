@@ -33,7 +33,7 @@ These options relate to the functioning of auto conversion mode. A separate set 
 * **useStandardSounds:** Whether to overwrite the converted map hitsounds with default sounds for chains and melees.
 
 ### End Pitch Key
-The level end sound pitch should preferably be set to the key of the song, however information about the key is not available within the osu metadata. The converter supports automatically searching and scraping song keys from [tunebat.com](www.tunebat.com) to use for the end pitch sound. Note that the search might find and pick the wrong song, tunebats key is only an estimate and that the song key can change throughout the song, making the found key not the correct key for the song ending. It is still recommended to verify and set end pitch manually if editing the level.
+The level end sound pitch should preferably be set to the key of the song, however information about the key is not available within the osu metadata. The converter supports automatically searching and scraping song keys from [tunebat.com](https://www.tunebat.com) to use for the end pitch sound. Note that the search might find and pick the wrong song, tunebats key is only an estimate and that the song key can change throughout the song, making the found key not the correct key for the song ending. It is still recommended to verify and set end pitch manually if editing the level.
 
 * **scrapeKey:** Whether to scrape song key from tunebat.com.
 
