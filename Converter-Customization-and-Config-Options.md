@@ -1,20 +1,20 @@
 The osu! to Audica converter is a flexible system with a lot of different parameters and customization options. This page gives and overview of the different options available in the config.json file. Many of these values are parameters relating to the map conversion, some being quite technical and difficult to tweak. The default parameter values have been configured to give a good conversion result across a wide range of map types, difficulties and player skill levels, but these can be tweaked to better suit your personal preferences and skill level.
 
-Options that are user friendly and particularly relevant to tweak are [scaling options](#Map-Scaling) and "chainTimeThres" in [chain conversion options](#Chain-Conversion), enabling and disabling of sustains in the [sustain conversion options](#Sustain-Conversion) and melees in the [melee conversion options](#Melee-Conversion).
+Options that are user friendly and particularly relevant to tweak are [scalingOptions](#scalingOptions) and "timeThres" in [chainConversionOptions](#chainConversionOptions), enabling and disabling of sustains in the [sustainConversionOptions](#sustainConversionOptions) and melees in the [meleeConversionOptions](#meleeConversionOptions).
 
-### Metadata
+### metadata
 * **version:** Version of the converter the config was last used for. **DO NOT** edit this field manually!
 
-### Converter Operation Options
+### converterOperationOptions
 These options relate to the operation of the converter itself and its file management.
 
 * **customExportDirectory:** Path to the directory/folders where the resulting converted .audica files will be placed. This can for example be pointed to the Audica songs folder to make the conversion process more convenient. If left empty, an "audicaFiles" folder in the same folder as the converter will be created and used.
 
 * **autoMode:** Whether to use auto mode for map conversion. Auto mode allows bulk map conversion without requiring manual input. Please see [this wiki page](https://github.com/octoberU/AudicaConverter/wiki/Auto-Conversion-Mode-Configuration-and-Operation) and make sure you understand how the auto conversion mode works before enabling.
 
-**Auto Mode Options**
+**[difficulty]AutoOptions**
 
-These options relate to the functioning of auto conversion mode. A separate set of options are available for each Audica difficulty slot, grouped within the [difficulty]AutoOptions object.
+These options relate to the functioning of auto conversion mode. A separate set of options are available for each Audica difficulty slot.
 
 * **useDifficultySlot:** Whether this difficulty slot should be attempted filled during conversion, or simply left empty.
 
@@ -22,7 +22,7 @@ These options relate to the functioning of auto conversion mode. A separate set 
 
 * **acceptedDifficultyRatingDifference:** The maximum amount of difficulty above or below the target difficulty rating that a map can be and still be included in the slot. If no osu! difficulties fit into the accepted difficulty range, the Audica difficulty slot is left empty.
 
-### General
+### generalOptions
 * **allowOtherGameModes:** Whether other game modes than osu!standard should be allowed for full map conversion. Note that these often makes for very poor or even broken/unplayable maps. Enabling this option is not recommended if you intend to play them unedited.
 
 * **customMapperName:** Name that is automatically filled into the mapper/author metadata field. You can fill in your own mapper name for convenience if you plan on using the converter to generate levels / timings as a base for further mapping yourself. If left blank, the mapper name of the original osu! map is automatically used.
@@ -35,7 +35,7 @@ These options relate to the functioning of auto conversion mode. A separate set 
 
 * **useStandardSounds:** Whether to overwrite the converted map hitsounds with default sounds for chains and melees.
 
-### End Pitch Key
+### endPitchKeyOptions
 The level end sound pitch should preferably be set to the key of the song, however information about the key is not available within the osu metadata. The converter supports automatically searching and scraping song keys from [tunebat.com](https://www.tunebat.com) to use for the end pitch sound. Note that the search might find and pick the wrong song, tunebats key is only an estimate and that the song key can change throughout the song, making the found key not the correct key for the song ending. It is still recommended to verify and set end pitch manually if editing the level.
 
 * **scrapeKey:** Whether to scrape song key from tunebat.com.
@@ -44,17 +44,21 @@ The level end sound pitch should preferably be set to the key of the song, howev
 
 * **defaultEndEvent:** The default end event / end pitch to use if either key scraping is disabled, gives no results, hits limit or fails.
 
-### Map Scaling
-These options allow for adjusting the spatial scale of the map. Separate options are provided for each difficulty slot, grouped within the [difficulty]ScalingOptions object. This allows for lower difficulties to have more appropriate spacing. These scaling factors can also be set to greater than 1, if you're of the slightly insane type.
+### scalingOptions
+
+**[difficulty]MapScaleOptions**
+
+These options allow for adjusting the spatial scale of the map. Separate options are provided for each difficulty slot. This allows for lower difficulties to have more appropriate spacing. These scaling factors can also be set to greater than 1, if you're of the slightly insane type.
 
 * **xScale:** Scaling factor for the horizontal scaling of the level. At a value of 1, the map spans 8 pitches / grid spaces in width.
 
 * **yScale:** Scaling factor for the vertical scaling of the level. At a value of 1, the map spans 6 pitches / grid spaces in height.
 
-### Adaptive Scaling
+**adaptiveScalingOptions**
+
 Adaptive scaling moves individual notes to prevent extreme peaks in spacing, which translates poorly to Audica's FOV-limited gameplay. The distance between notes is rescaled based on a linear relationship until a threshold, after which spacing scales logarithmically. [This graph](https://www.desmos.com/calculator/aawvqibiyo) illustrates the relationship between original spacing on the x-axis (in osu!pixels) and resulting spacing after applying adaptive scaling (in osu!pixels). You can move the sliders on the left-hand side to plot the function for different parameter values.
 
-* **adaptiveScaling:** Whether to use adaptive scaling or not.
+* **useAdaptiveScaling:** Whether to use adaptive scaling or not.
 
 * **fovRecenterTime:** The amount of time without notes after which the player is assumed to have reset to looking forwards.
 
@@ -62,9 +66,9 @@ Adaptive scaling moves individual notes to prevent extreme peaks in spacing, whi
 
 * **scaleLogBase:** The base for the logarithmic distance scaling. _b_ in [this graph](https://www.desmos.com/calculator/aawvqibiyo).
 
-### Stream Detection and Transformation
+### streamOptions
 
-Settings for detecting streams. Streams are moved together as one unit during adaptive scaling, preventing deformation of the stream. Streams are also exempt from stack detection, and get their own rescaling to meet a minimum average spacing for readability instead. Streams also have additional bias towards starting on a specific hand (right by default) and maintaining hand alternation in the hand selection algorithm. See [Stream Start Strain](#Stream-Start-Strain) and [Stream Alternation Strain](#Stream-Alternation-Strain) sections.
+Settings for detecting and transforming streams. Streams are moved together as one unit during adaptive scaling, preventing deformation of the stream. Streams are also exempt from stack detection, and get their own rescaling to meet a minimum average spacing for readability instead. Streams also have additional bias towards starting on a specific hand (right by default) and maintaining hand alternation in the hand selection algorithm. See [Stream Start Strain](#Stream-Start-Strain) and [Stream Alternation Strain](#Stream-Alternation-Strain) sections.
 
 * **streamTimeThres:** Time in milliseconds between targets to be counted as a stream.
 
@@ -74,12 +78,12 @@ Settings for detecting streams. Streams are moved together as one unit during ad
 
 * **streamMinAverageDistance:** The average distance between elements in a stream in osu!pixels (osu! playspace is 512x384 osu!pixels). Streams are scaled up as much as possible without going out of bounds to meet this requirement if distance is too small.
 
-### Slider Conversion
+### sliderConversionOptions
 
 * **convertSliderEnds:** (experimental) If this is set to true, on-beat slider ends immediately followed by another note (within 1/3 of a beat) are converted to their own targets. This conversion captures sliders going into stacks/streams with more natural timing, but can lead to weird chain shapes and spacing due to osu! mappings tendency to rely on the leniency of slider ends.
 
 
-### Sustain Conversion
+### sustainConversionOptions
 
 * **convertSustains:** Whether to convert long osu! sliders to sustain targets.
 
@@ -88,13 +92,13 @@ Settings for detecting streams. Streams are moved together as one unit during ad
 * **sustainExtension:** Amount of time in MIDI ticks (480 = 1 beat) a sustain can be extended by to end on-beat if there is a target on that beat.
 
 
-### Chain Conversion
+### chainConversionOptions
 
 * **convertChains:** Whether to convert targets in quick succession into chains.
 
-* **chainTimeThres:** Time in milliseconds between targets in order to be converted into chains.
+* **timeThres:** Time in milliseconds between targets in order to be converted into chains.
 
-* **chainSwitchFrequency:** The frequency in MIDI ticks (480 = 1 beat) with which a generated chain should swap hands.
+* **switchFrequency:** The frequency in MIDI ticks (480 = 1 beat) with which a generated chain should swap hands.
 
 * **ignoreSlidersForChainConvert:** Whether chains ending in an (originally) osu! slider should ignore the final slider when converting to chains.
 
@@ -104,15 +108,17 @@ Settings for detecting streams. Streams are moved together as one unit during ad
 
 * **minChainSize:** The minimum required size chains have to meet. Smaller chains are resized to meet this requirement. Size is measured as maximum distance between chain link and chain head.
 
+* **maxAvgLinkDistance:** The maximum allowed average distance between chain links in a chain in osu!pixels. Chains with a greater average link distance are scaled down to meet this requirement.
+
 * **reformChains:** Whether chains should be reformed if detected as poorly shaped. This replaces the chain with a simple time-proportionately spaced chain from head to last chain link.
 
 * **sharpChainAngle:** The threshold for how great the angle change over a single chain link has to be to count as a too sharp angle, resulting in the chain being reformed.
 
-* **chainMaxSpeedRatio:** The threshold for how great the difference between min and max movement speed within the chain can be. If the ratio is greater than this threshold the chain is reformed. Must be greater or equal to 1.
+* **maxSpeedRatio:** The threshold for how great the difference between min and max movement speed within the chain can be. If the ratio is greater than this threshold the chain is reformed. Must be greater or equal to 1.
 
-* **chainEndMinDistanceFromHead:** The minimum required distance between the last chain link and the chain head in osu!pixels (osu! playspace is 512x384 osu!pixels). Chains with less distance than this are reformed.
+* **endMinDistanceFromHead:** The minimum required distance between the last chain link and the chain head in osu!pixels (osu! playspace is 512x384 osu!pixels). Chains with less distance than this are reformed.
 
-### Melee Conversion
+### meleeConversionOptions
 
 Targets are converted into melees if they meet a bunch of different conditions related to timing, and surrounding target handing and positioning. These parameters controls several of these restrictions. A unique set of parameters are given per difficulty, contained in the [difficulty]MeleeOptions object.
 
@@ -136,27 +142,27 @@ Targets are converted into melees if they meet a bunch of different conditions r
 
 * **positionWindowMaxDistance:** Defines the position of the side of the target position window furthest away from the melee. Position is given in Audica grid slots towards the center from the melee position.
 
-### Stack Distribution
+### stackDistributionOptions
 
 Options relating to stack distribution. Stack distribution distributes perfectly stacked notes in osu! in order to be more readable. Stacks are distributed away from the previous target immediately before the stack start.
 
 * **distributeStacks:** Whether perfectly stacked notes should be distributed.
 
-* **stackInclusionRange:** The maximum distance from the previous stack target for a new target to be counted as a part of that stack.
+* **inclusionRange:** The maximum distance from the previous stack target for a new target to be counted as a part of that stack.
 
-* **stackHandSeparation:** The distance (pre-scaling) between left and right hand during stack distribution.
+* **handSeparation:** The distance (pre-scaling) between left and right hand during stack distribution.
 
-* **stackItemDistance:** The distance (pre-scaling) between each item in the stack. Sets the distribution speed of the stack based on the time between first and second stack element, and uses this speed for time proportional item distribution.
+* **itemDistance:** The distance (pre-scaling) between each item in the stack. Sets the distribution speed of the stack based on the time between first and second stack element, and uses this speed for time proportional item distribution.
 
-* **stackMaxDistance** The max distance (pre-scaling) a stack can be distributed. A stack surpassing this distance will be rescaled to meet this requirement.
+* **maxDistance** The max distance (pre-scaling) a stack can be distributed. A stack surpassing this distance will be rescaled to meet this requirement.
 
-* **stackResetTime** The amount of time in MIDI ticks (480 = 1 beat) that a stack after the previous note in the stack that the stack will stay active.
+* **resetTime** The amount of time in MIDI ticks (480 = 1 beat) that a stack after the previous note in the stack that the stack will stay active.
 
-# Target Hand Assignment Algorithm Parameters
+# handAssignmentAlgorithmParameters
 
 These parameters relate to the hand assignment algorithm. Many of these are quite technical, and can have complicated and potentially catastrophic impact on hand assignment quality. Be careful and test thoroughly when adjusting these parameters. Refer to [this wiki page](https://github.com/octoberU/AudicaConverter/wiki/Hand-Selection-Algorithm:-How-It-Works) for an explanation of how the hand assignment algorithm works.
 
-### Search Parameters
+### searchParameters
 These parameters relate to the search strategy employed by the hand assignment algorithm to minimize strain over a window of targets into the future. The search strategy uses a combination of a shallow exhaustive search followed by a deeper greedy simulation.
 
 * **exhaustiveSearchDepth:** When assigning a hand to a target, all possible hand assignment combination for this number of targets into the future are evaluated to find the best assignment. Higher value gives deeper, perfect foresight, at the cost of higher conversion time (exponential complexity).
@@ -165,60 +171,60 @@ These parameters relate to the search strategy employed by the hand assignment a
 
 * **searchStrainExponent:** The exponent of the power transform of the resulting strains that are being added up and minimized over the searched/simulated target window. This parameter balances the priority of minimizing peak strain over the search/simulation window. Higher values of this parameter increases the focus on minimizing peaks, where as lower values prioritizes all targets more evenly.
 
-### Historical Strain
+### accumulatedStrain
 
 * **strainDecayBase:** The base for exponential decay of accumulated strain on each hand. E.g. a value of 0.5 means accumulated strain on each hand is halved every second.
 
 * **historicalStrainWeight:**  Weights the impact of accumulated historical strain compared to the immediate strain of the new target when choosing hand.
 
-### Time Strain
+### timeStrain
 Strain relating to amount of time since last target of the same hand.
 
-* **timeStrainTransformExponent:** Exponent of the power transformation for time strain. Adjusting this requires retuning of timeStrainWeight.
+* **transformExponent:** Exponent of the power transformation for time strain. Adjusting this requires retuning of timeStrainWeight.
 
-* **timeStrainWeight:** The weight of time strain relative to other strain types.
+* **weight:** The weight of time strain relative to other strain types.
 
-### Movement Strain
+### movementStrain
 Strain based on required movement speed to move from previous target of the same hand.
 
-* **movementSpeedStrainWeight:** The weight of movement speed strain relative to other strain types.
+* **weight:** The weight of movement speed strain relative to other strain types.
 
-### Direction Strain
+### directionStrain
 Strain for moving a hand in the opposite horizontal direction of its side (aka inwards).
 
-* **directionStrainWeight:** The weight of direction strain relative to other strain types.
+* **weight:** The weight of direction strain relative to other strain types.
 
-### Look-Ahead Direction Strain
+### lookAheadDirectionStrain
 Strain for assigning targets to a hand when the next target is further in the direction of that hand.
 
-* **lookAheadTimeLowerLimit:** Lower limit for the time in milliseconds to next target the strain is divided by, to prevent overinflation when moving from a chain/sustain to target with little/no time between sustain/chain end and next target.
+* **timeLowerLimit:** Lower limit for the time in milliseconds to next target the strain is divided by, to prevent overinflation when moving from a chain/sustain to target with little/no time between sustain/chain end and next target.
 
-* **lookAheadFixedStrain:** The size of the distance-independent fixed strain caused by next target being on the selected hands side.
+* **fixedStrain:** The size of the distance-independent fixed strain caused by next target being on the selected hands side.
 
-* **lookAheadDirectionStrainWeight:** The weight of look-ahead direction strain relative to other strain types.
+* **weight:** The weight of look-ahead direction strain relative to other strain types.
 
-### Crossover Strain
+### crossoverStrain
 Strain that detects and discourages prolonged crossovers.
 
-* **crossoverStrainWeight:** The weight of crossover strain relative to other strain types.
+* **weight:** The weight of crossover strain relative to other strain types.
 
-### Hold Rest Strain
+### holdRestStrain
 Heavy strain for shooting shortly after the end of a sustain/chain on the same hand.
 
-* **holdRestTime:** Duration of the hold rest window (in milliseconds) following a chain/sustain end.
+* **time:** Duration of the hold rest window (in milliseconds) following a chain/sustain end.
 
-* **holdRestTransformExponent:** Exponent of the power transformation for the hold rest strain. Should be tuned in conjunction with holdRestStrainWeight.
+* **transformExponent:** Exponent of the power transformation for the hold rest strain. Should be tuned in conjunction with holdRestStrainWeight.
 
-* **holdRestStrainWeight:** The weight of hold rest strain relative to other strain types
+* **weight:** The weight of hold rest strain relative to other strain types
 
-### Stream Start Strain
+### streamStartStrain
 Strain that encourages starting streams on a specific hand.
 
-* **streamHandPreference:** "right" or "left". Indicates which hand streams are preferred to start on.
+* **startHandPreference:** "right" or "left". Indicates which hand streams are preferred to start on.
 
-* **streamStartStrainWeight:** The weight of stream start strain relative to other strain types.
+* **weight:** The weight of stream start strain relative to other strain types.
 
-### Stream Alternation Strain
+### streamAlternationStrain
 Strain that encourages alternations in streams especially.
 
-* **streamAlternationStrainWeight:** The weight of stream alternation strain relative to other strain types.
+* **weight:** The weight of stream alternation strain relative to other strain types.
