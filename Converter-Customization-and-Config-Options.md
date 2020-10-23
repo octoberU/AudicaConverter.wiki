@@ -134,7 +134,7 @@ Targets are converted into melees if they meet a bunch of different conditions r
 
 * **preRestTime:** The amount of time in milliseconds before a melee where there should be no other targets for the intended melee hand, and where all targets for the other hand has to be within the target position window.
 
-* **postRestTime:** The amount of time in milliseconds before a melee where there should be no other targets for the intended melee hand, and where all targets for the other hand has to be within the target position window.
+* **postRestTime:** The amount of time in milliseconds after a melee where there should be no other targets for the intended melee hand, and where all targets for the other hand has to be within the target position window.
 
 * **prePositionTime:** The amount of time in milliseconds before a melee where all targets must be within the side of the target position window furthest away from the melee. Prevents out of FOV melees.
 
