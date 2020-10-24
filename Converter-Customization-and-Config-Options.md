@@ -54,6 +54,8 @@ These options allow for adjusting the spatial scale of the map. Separate options
 
 * **yScale:** Scaling factor for the vertical scaling of the level. At a value of 1, the map spans 6 pitches / grid spaces in height.
 
+* **zOffset:** Fixed set offset applied to all non-melee notes, moving them further away from the player. For example, a zOffset value of 0.5 moves all targets 50% further from the center of the mapping sphere. Also supports negative values to bring targets closer.
+
 **adaptiveScalingOptions**
 
 Adaptive scaling moves individual notes to prevent extreme peaks in spacing, which translates poorly to Audica's FOV-limited gameplay. The distance between notes is rescaled based on a linear relationship until a threshold, after which spacing scales logarithmically. [This graph](https://www.desmos.com/calculator/ypgjxzedgz) illustrates the relationship between original spacing on the x-axis (in osu!pixels) and resulting spacing after applying adaptive scaling (in osu!pixels). You can move the sliders on the left-hand side to plot the function for different parameter values.
