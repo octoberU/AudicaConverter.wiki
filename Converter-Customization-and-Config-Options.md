@@ -56,15 +56,15 @@ These options allow for adjusting the spatial scale of the map. Separate options
 
 **adaptiveScalingOptions**
 
-Adaptive scaling moves individual notes to prevent extreme peaks in spacing, which translates poorly to Audica's FOV-limited gameplay. The distance between notes is rescaled based on a linear relationship until a threshold, after which spacing scales logarithmically. [This graph](https://www.desmos.com/calculator/ashdwhv0j8) illustrates the relationship between original spacing on the x-axis (in osu!pixels) and resulting spacing after applying adaptive scaling (in osu!pixels). You can move the sliders on the left-hand side to plot the function for different parameter values.
+Adaptive scaling moves individual notes to prevent extreme peaks in spacing, which translates poorly to Audica's FOV-limited gameplay. The distance between notes is rescaled based on a linear relationship until a threshold, after which spacing scales logarithmically. [This graph](https://www.desmos.com/calculator/ypgjxzedgz) illustrates the relationship between original spacing on the x-axis (in osu!pixels) and resulting spacing after applying adaptive scaling (in osu!pixels). You can move the sliders on the left-hand side to plot the function for different parameter values.
 
 * **useAdaptiveScaling:** Whether to use adaptive scaling or not.
 
 * **fovRecenterTime:** The amount of time without notes after which the player is assumed to have reset to looking forwards.
 
-* **scaleDistanceThres:** The distance after which logarithmic distance scaling is applied in osu!pixels (osu! playspace is 512x384 osu!pixels). _a_ in [this graph](https://www.desmos.com/calculator/ashdwhv0j8).
+* **scaleDistanceThres:** The distance after which logarithmic distance scaling is applied in osu!pixels (osu! playspace is 512x384 osu!pixels). _a_ in [this graph](https://www.desmos.com/calculator/ypgjxzedgz).
 
-* **scaleLogBase:** The base for the logarithmic distance scaling. _b_ in [this graph](https://www.desmos.com/calculator/ashdwhv0j8).
+* **scaleLogBase:** The base for the logarithmic distance scaling. _b_ in [this graph](https://www.desmos.com/calculator/ypgjxzedgz).
 
 ### streamOptions
 
