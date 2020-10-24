@@ -54,7 +54,7 @@ These options allow for adjusting the spatial scale of the map. Separate options
 
 * **yScale:** Scaling factor for the vertical scaling of the level. At a value of 1, the map spans 6 pitches / grid spaces in height.
 
-* **zOffset:** Fixed set offset applied to all non-melee notes, moving them further away from the player. For example, a zOffset value of 0.5 moves all targets 50% further from the center of the mapping sphere. Also supports negative values to bring targets closer.
+* **zOffset:** Fixed set offset applied to all non-melee notes, moving them further away from the player. For example, a zOffset value of 0.5 moves all targets 50% further from the center of the mapping sphere. Also supports negative values to bring targets closer. **Note:** Opening the map in _Not Reaper_ removes applied zOffset.
 
 **adaptiveScalingOptions**
 
