@@ -91,6 +91,8 @@ Settings for detecting and transforming streams. Streams are moved together as o
 
 * **minSustainLength:** Minimum duration in MIDI ticks (480 = 1 beat) a slider needs to be to be converted into a sustain.
 
+* **maxSustainFraction:** The maximum fraction of targets in the level allowed to be sustains. The minimum slider duration required for sustain conversion is automatically extended to keep sustain fraction below this threshold. This prevents sustain overuse on lower difficulties.
+
 * **sustainExtension:** Amount of time in MIDI ticks (480 = 1 beat) a sustain can be extended by to end on-beat if there is a target on that beat.
 
 
