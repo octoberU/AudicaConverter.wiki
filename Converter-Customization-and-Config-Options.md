@@ -148,6 +148,12 @@ Targets are converted into melees if they meet a bunch of different conditions r
 
 * **positionWindowMaxDistance:** Defines the position of the side of the target position window furthest away from the melee. Position is given in Audica grid slots towards the center from the melee position.
 
+* **preNoTargetTime:** The amount of time in milliseconds before a melee where no targets are allowed for either hands.
+
+* **postNoTargetTime:** The amount of time in milliseconds after a melee where no targets are allowed for either hands.
+
+* **removeNoTargetWindowTargets:** Whether targets that fall within the no target time window should be removed, in order to enable a melee.
+
 ### stackDistributionOptions
 
 Options relating to stack distribution. Stack distribution distributes perfectly stacked notes in osu! in order to be more readable. Stacks are distributed away from the previous target immediately before the stack start.
