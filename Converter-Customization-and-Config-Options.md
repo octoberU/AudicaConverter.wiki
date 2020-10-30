@@ -58,9 +58,11 @@ These options allow for adjusting the spatial scale of the map. Separate options
 
 **adaptiveScalingOptions**
 
-Adaptive scaling moves individual notes to prevent extreme peaks in spacing, which translates poorly to Audica's FOV-limited gameplay. The distance between notes is rescaled based on a linear relationship until a threshold, after which spacing scales logarithmically. [This graph](https://www.desmos.com/calculator/ypgjxzedgz) illustrates the relationship between original spacing on the x-axis (in osu!pixels) and resulting spacing after applying adaptive scaling (in osu!pixels). You can move the sliders on the left-hand side to plot the function for different parameter values.
+Adaptive scaling moves individual notes to prevent extreme peaks in spacing, which translates poorly to Audica's FOV-limited gameplay. The distance between notes and a simulated FOV focus point is rescaled based on a linear relationship until a threshold, after which spacing scales logarithmically. [This graph](https://www.desmos.com/calculator/ypgjxzedgz) illustrates the relationship between original spacing on the x-axis (in osu!pixels) and resulting spacing after applying adaptive scaling (in osu!pixels). You can move the sliders on the left-hand side to plot the function for different parameter values.
 
 * **useAdaptiveScaling:** Whether to use adaptive scaling or not.
+
+* **fovMotionFactor:** Controls the speed of the simulated FOV motion lag. Increasing this value increases the speed at which the simulated FOV point, which targets are scaled towards, can move across the playspace.
 
 * **fovRecenterTime:** The amount of time without notes after which the player is assumed to have reset to looking forwards.
 
