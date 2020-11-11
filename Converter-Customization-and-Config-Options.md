@@ -84,8 +84,17 @@ Settings for detecting and transforming streams. Streams are moved together as o
 
 ### sliderConversionOptions
 
-* **convertSliderEnds:** (experimental) If this is set to true, on-beat slider ends immediately followed by another note (within 1/3 of a beat) are converted to their own targets. This conversion captures sliders going into stacks/streams with more natural timing, but can lead to weird chain shapes and spacing due to osu! mappings tendency to rely on the leniency of slider ends.
+* **onBeatSliderEndConvert:** Whether on-beat slider ends should be converted to targets.
 
+* **sliderEndStreamStartConvert: Whether on-half-beat slider ends going into streams/stacks should be converted to normal targets.**
+
+* **slowRepeatEndConvert:** Whether slowly repeating sliders should be converted to normal targets on each end each time the slider repeats and when it ends.
+
+* **fastRepeatStackConvert:** Whether quickly repeating sliders should be converted to stacked target at the slider start.
+
+* **fastRepeatTimeThres:** Time in milliseconds between each repeat that distinguishes slow and fast repeating sliders.
+
+* **targetMinTime:** The minimum amount of time in milliseconds between normal (non-chain converted) targets resulting from repeating slider conversion. If the slider repeats more frequently than this, not every repeat is converted to a target, but a subsample of repeats that meet this requirement is converted (based of the metre of the song).
 
 ### sustainConversionOptions
 
