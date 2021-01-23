@@ -2,6 +2,8 @@ The osu! to Audica converter is a flexible system with a lot of different parame
 
 Options that are user friendly and particularly relevant to tweak are [scalingOptions](#scalingOptions) and "timeThres" in [chainConversionOptions](#chainConversionOptions), enabling and disabling of sustains in the [sustainConversionOptions](#sustainConversionOptions) and melees in the [meleeConversionOptions](#meleeConversionOptions).
 
+If you ever wish to revert the config to default settings, you can simply delete the config file, and a new file will automatically be generated with default settings upon running the converter.
+
 ### metadata
 * **version:** Version of the converter the config was last used for. Updates automatically, **DO NOT** edit this field manually!
 
